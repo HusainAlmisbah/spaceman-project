@@ -420,6 +420,8 @@ const displayWord = document.querySelector("#displayWord");
 const keys = document.querySelectorAll(".button-letter")
 const hintDisplay = document.querySelector("#hint");   
 const nextButton = document.querySelector("#next");
+const resetButton = document.querySelector("#reset");
+
 
 
 /*-------------------------------- Variables --------------------------------*/
@@ -448,6 +450,7 @@ console.log(letters)
 
 /*----------------------------- Event Listeners -----------------------------*/
 nextButton.addEventListener("click", setNewWord);
+resetButton.addEventListener("click", resetGame);
 
 
 
@@ -521,6 +524,26 @@ function setNewWord() {
   });
 
   console.log("New word: ", wordx);
+}
+
+
+function resetGame() {
+
+  
+  answer = Array(wordx.length).fill("_");
+
+  
+  displayWord.textContent = answer.join(" ");
+
+  
+  hintDisplay.textContent = "";
+
+ 
+  keys.forEach(button => {
+    button.disabled = false;
+  });
+
+  console.log("Game reset for word:", wordx);
 }
 
 
