@@ -65,7 +65,7 @@ const wordsArr = [
     },
 
     {
-        word: "LUCA" && "TONI",
+        word: "LUCA TONI",
         question: "Who was Italy's powerful No. 9 in 2006?",
         hint: "Italy's main striker during the tournament"
 
@@ -134,7 +134,7 @@ const wordsArr = [
     },
 
     {
-        word: "EXTRA" && "TIME",
+        word: "EXTRA TIME",
         question: "In which period of the match did the headbutt happen?",
         hint: "When Zidane scored his penalty and headbutted occurred"
     },
@@ -421,11 +421,16 @@ const keys = document.querySelectorAll(".button-letter")
 const hintDisplay = document.querySelector("#hint");   
 const nextButton = document.querySelector("#next");
 const resetButton = document.querySelector("#reset");
+const winLoseCount = document.querySelector("#winLoseCount");
+
 
 
 
 /*-------------------------------- Variables --------------------------------*/
-let cpuChoice = Math.floor(Math.random() * 20)
+//let cpuChoice = Math.floor(Math.random() * 20)
+
+let currentIndex = Math.floor(Math.random() * wordsArr.length);
+let cpuChoice = currentIndex;
 
 let wordx = wordsArr[cpuChoice].word
 
@@ -441,7 +446,15 @@ let wrongAttempts = 0;
 
 
 
-let answer = Array(wordx.length).fill("_")
+let answer = [];
+
+for (let i = 0; i < wordx.length; i++) {
+  if (wordx[i] === " ") {
+    answer.push(" ");
+  } else {
+    answer.push("_");
+  }
+}
 console.log(answer)
 console.log(letters)
 
@@ -463,66 +476,80 @@ resetButton.addEventListener("click", resetGame);
 console.log(wordx)
 
 function discerption(){
-if(wordx === wordsArr [0].word){
-    question = wordsArr [0].question
-} else if(wordx === wordsArr [1].word){
-    question = wordsArr [1].question
-} else if(wordx === wordsArr [2].word){
-    question = wordsArr [2].question
-} else if(wordx === wordsArr[3].word){
-    question = wordsArr [3].question
-} else if(wordx === wordsArr[4].word){
-    question = wordsArr [4].question
-} else if(wordx === wordsArr[5].word){
-    question = wordsArr[5].question
-} else if(wordx === wordsArr [6].word){
-    question = wordsArr [6].question
-} else if(wordx === wordsArr [7].word){
-    question = wordsArr [7].question
-} else if(wordx === wordsArr [8].word){
-    question = wordsArr [8].question
-} else if(wordx === wordsArr [9].word){
-    question = wordsArr [9].question
-} else if(wordx === wordsArr [10].word){
-    question = wordsArr [10].question
-} else if(wordx === wordsArr [11].word){
-    question = wordsArr [11].question
-} else if(wordx === wordsArr [12].word){
-    question = wordsArr [12].question
-} else if(wordx === wordsArr [13].word){
-    question = wordsArr [13].question
-} else if(wordx === wordsArr [14].word){
-    question = wordsArr [14].question
-} else if(wordx === wordsArr [15].word){
-    question = wordsArr [15].question
-} else if(wordx === wordsArr [16].word){
-    question = wordsArr [16].question
-} else if(wordx === wordsArr [17].word){
-    question = wordsArr [17].question
-} else if(wordx === wordsArr [18].word){
-    question = wordsArr [18].question
-} else if(wordx === wordsArr [19].word){
-    question = wordsArr [19].question
+    if(wordx === wordsArr [0].word){
+        question = wordsArr [0].question
+    } else if(wordx === wordsArr [1].word){
+        question = wordsArr [1].question
+    } else if(wordx === wordsArr [2].word){
+        question = wordsArr [2].question
+    } else if(wordx === wordsArr[3].word){
+        question = wordsArr [3].question
+    } else if(wordx === wordsArr[4].word){
+        question = wordsArr [4].question
+    } else if(wordx === wordsArr[5].word){
+        question = wordsArr[5].question
+    } else if(wordx === wordsArr [6].word){
+        question = wordsArr [6].question
+    } else if(wordx === wordsArr [7].word){
+        question = wordsArr [7].question
+    } else if(wordx === wordsArr [8].word){
+        question = wordsArr [8].question
+    } else if(wordx === wordsArr [9].word){
+        question = wordsArr [9].question
+    } else if(wordx === wordsArr [10].word){
+        question = wordsArr [10].question
+    } else if(wordx === wordsArr [11].word){
+        question = wordsArr [11].question
+    } else if(wordx === wordsArr [12].word){
+        question = wordsArr [12].question
+    } else if(wordx === wordsArr [13].word){
+        question = wordsArr [13].question
+    } else if(wordx === wordsArr [14].word){
+        question = wordsArr [14].question
+    } else if(wordx === wordsArr [15].word){
+        question = wordsArr [15].question
+    } else if(wordx === wordsArr [16].word){
+        question = wordsArr [16].question
+    } else if(wordx === wordsArr [17].word){
+        question = wordsArr [17].question
+    } else if(wordx === wordsArr [18].word){
+        question = wordsArr [18].question
+    } else if(wordx === wordsArr [19].word){
+        question = wordsArr [19].question
+    }
+    console.log(question)
+    questionDisplay.textContent = question
 }
-console.log(question)
-questionDisplay.textContent = question
-}
 
 
-    function setNewWord() {
+function setNewWord() {
 
-    cpuChoice = Math.floor(Math.random() * 20); 
+    currentIndex = currentIndex + 1;
+
+    if (currentIndex >= wordsArr.length) {
+        currentIndex = 0;
+    }
+
+    cpuChoice = currentIndex;
 
     wordx = wordsArr[cpuChoice].word;
     letters = wordx.split('');
-    answer = Array(wordx.length).fill("_");
-
+    answer = [];
+        for (let i = 0; i < wordx.length; i++) {
+            if (wordx[i] === " ") {
+                answer.push(" ");
+            } else {
+                answer.push("_");
+            }
+        }
     discerption();
 
     hintDisplay.textContent = "";
 
     lives = 6;
     wrongAttempts = 0;
+    winLoseCount.textContent = `6/${wrongAttempts}`;
+
 
     displayWord.textContent = answer.join(" ");
 
@@ -536,9 +563,17 @@ questionDisplay.textContent = question
 }
 
 
-    function resetGame() {
-    answer = Array(wordx.length).fill("_");
+function resetGame() {
+    answer = [];
+        for (let i = 0; i < wordx.length; i++) {
+            if (wordx[i] === " ") {
+                answer.push(" ");
+            } else {
+                answer.push("_");
+            }
+        }
     displayWord.textContent = answer.join(" ");
+
 
     
     hintDisplay.textContent = "";
@@ -546,6 +581,8 @@ questionDisplay.textContent = question
     
     lives = 6;
     wrongAttempts = 0;
+    winLoseCount.textContent = `6/${wrongAttempts}`;
+
 
     discerption();
 
@@ -592,7 +629,7 @@ console.log(keys)
         displayWord.textContent = answer.join(" ");
 
         if (!answer.includes("_")) {
-            questionDisplay.textContent = "You win!";
+            winLoseCount.textContent = "You win!";
 
             keys.forEach(btn => {
             btn.disabled = true;
@@ -602,19 +639,19 @@ console.log(keys)
     } else {
             console.log("Wrong Select");
             wrongAttempts++;
-            lives--;
 
-        if (wrongAttempts === 2) {
-            hintDisplay.textContent = wordsArr[cpuChoice].hint;
-        }
+            winLoseCount.textContent = `6/${wrongAttempts}`;
 
-        if (lives === 0) {
-            questionDisplay.textContent = "You lose";
-            displayWord.textContent = letters.join(" ");
+            if (wrongAttempts === 2) {
+                hintDisplay.textContent = wordsArr[cpuChoice].hint;
+            }
 
-            keys.forEach(btn => {
-            btn.disabled = true;
-            });
+            if (wrongAttempts === 6) {
+                displayWord.textContent = letters.join(" ");
+                winLoseCount.textContent = "You Lose";
+                keys.forEach(btn => {
+                btn.disabled = true;
+                });
         }
         }
 
