@@ -174,8 +174,8 @@ console.log(wordsArr [0].question)
 console.log(wordsArr [0].hint)
 
 
-
-/*const wordArr = [
+/*
+const wordArr = [
     "ITALY",
 
     "CANNAVARO",
@@ -218,6 +218,7 @@ console.log(wordsArr [0].hint)
 
 
 ]
+
 /*
 const questionsArr = [
 
@@ -421,11 +422,11 @@ const keys = document.querySelectorAll("#keyboard")
 /*-------------------------------- Variables --------------------------------*/
 let cpuChoice = Math.floor(Math.random() * 20)
 
-let word = wordArr[cpuChoice]
+let wordx = wordsArr[cpuChoice].word
 
-let letters = word.split('')
+let letters = wordx.split('')
 
-//let question;
+let question;
 
 //let hint;
 
@@ -446,45 +447,45 @@ console.log(letters)
 /*-------------------------------- Functions --------------------------------*/
 
 function discerption(){
-if(word === wordsArr [0].word){
+if(wordx === wordsArr [0].word){
     question = wordsArr [0].question
-} else if(word === wordsArr [1].word){
+} else if(wordx === wordsArr [1].word){
     question = wordsArr [1].question
-} else if(word === word [2].word){
+} else if(wordx === wordsArr [2].word){
     question = wordsArr [2].question
-} else if(word === wordsArr[3].word){
+} else if(wordx === wordsArr[3].word){
     question = wordsArr [3].question
-} else if(word === wordsArr[4].word){
+} else if(wordx === wordsArr[4].word){
     question = wordsArr [4].question
-} else if(word === wordsArr[5].word){
+} else if(wordx === wordsArr[5].word){
     question = wordsArr[5].question
-} else if(word === wordsArr [6].word){
+} else if(wordx === wordsArr [6].word){
     question = wordsArr [6].question
-} else if(word === wordsArr [7].word){
+} else if(wordx === wordsArr [7].word){
     question = wordsArr [7].question
-} else if(word === wordsArr [8].word){
+} else if(wordx === wordsArr [8].word){
     question = wordsArr [8].question
-} else if(word === wordsArr [9].word){
+} else if(wordx === wordsArr [9].word){
     question = wordsArr [9].question
-} else if(word === wordsArr [10].word){
+} else if(wordx === wordsArr [10].word){
     question = wordsArr [10].question
-} else if(word === wordsArr [11].word){
+} else if(wordx === wordsArr [11].word){
     question = wordsArr [11].question
-} else if(word === wordsArr [12].word){
+} else if(wordx === wordsArr [12].word){
     question = wordsArr [12].question
-} else if(word === wordsArr [13].word){
+} else if(wordx === wordsArr [13].word){
     question = wordsArr [13].question
-} else if(word === wordsArr [14].word){
+} else if(wordx === wordsArr [14].word){
     question = wordsArr [14].question
-} else if(word === wordsArr [15].word){
+} else if(wordx === wordsArr [15].word){
     question = wordsArr [15].question
-} else if(word === wordsArr [16].word){
+} else if(wordx === wordsArr [16].word){
     question = wordsArr [16].question
-} else if(word === wordsArr [17].word){
+} else if(wordx === wordsArr [17].word){
     question = wordsArr [17].question
-} else if(word === wordsArr [18].word){
+} else if(wordx === wordsArr [18].word){
     question = wordsArr [18].question
-} else if(word === wordsArr [19].word){
+} else if(wordx === wordsArr [19].word){
     question = wordsArr [19].question
 }
 questionDisplay.textContent = question
@@ -521,6 +522,6 @@ displayWord.textContent = answer.join(" ");
 
 
 
-console.log(word)
+console.log(wordx)
 discerption()
 checkAnswer()
