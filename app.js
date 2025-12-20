@@ -65,7 +65,7 @@ const wordsArr = [
     },
 
     {
-        word: "LUCA TONI",
+        word: "LUCA" && "TONI",
         question: "Who was Italy's powerful No. 9 in 2006?",
         hint: "Italy's main striker during the tournament"
 
@@ -134,7 +134,7 @@ const wordsArr = [
     },
 
     {
-        word: "EXTRA TIME",
+        word: "EXTRA" && "TIME",
         question: "In which period of the match did the headbutt happen?",
         hint: "When Zidane scored his penalty and headbutted occurred"
     },
@@ -433,6 +433,10 @@ let letters = wordx.split('')
 
 let question;
 
+let lives = 6;
+let wrongAttempts = 0;
+
+
 //let hint;
 
 
@@ -505,46 +509,53 @@ questionDisplay.textContent = question
 }
 
 
-function setNewWord() {
+    function setNewWord() {
 
-  cpuChoice = Math.floor(Math.random() * 20); 
+    cpuChoice = Math.floor(Math.random() * 20); 
 
-  wordx = wordsArr[cpuChoice].word;
-  letters = wordx.split('');
-  answer = Array(wordx.length).fill("_");
+    wordx = wordsArr[cpuChoice].word;
+    letters = wordx.split('');
+    answer = Array(wordx.length).fill("_");
 
-  discerption();
+    discerption();
 
-  hintDisplay.textContent = "";
+    hintDisplay.textContent = "";
 
-  displayWord.textContent = answer.join(" ");
+    lives = 6;
+    wrongAttempts = 0;
 
-  keys.forEach(button => {
-    button.disabled = false;
-  });
+    displayWord.textContent = answer.join(" ");
 
-  console.log("New word: ", wordx);
+    keys.forEach(button => {
+        button.disabled = false;
+    });
+
+    console.log("New word: ", wordx);
+    
+
 }
 
 
-function resetGame() {
+    function resetGame() {
+    answer = Array(wordx.length).fill("_");
+    displayWord.textContent = answer.join(" ");
 
-  
-  answer = Array(wordx.length).fill("_");
+    
+    hintDisplay.textContent = "";
 
-  
-  displayWord.textContent = answer.join(" ");
+    
+    lives = 6;
+    wrongAttempts = 0;
 
-  
-  hintDisplay.textContent = "";
+    discerption();
 
- 
-  keys.forEach(button => {
-    button.disabled = false;
-  });
+    keys.forEach(button => {
+        button.disabled = false;
+    });
 
-  console.log("Game reset for word:", wordx);
-}
+    console.log("Game reset for word:", wordx);
+    }
+
 
 
 
@@ -572,20 +583,46 @@ console.log(keys)
         console.log("Correct Select");
 
         letters.forEach((ltr, index) => {
-          if (ltr === letter) {
+            if (ltr === letter) {
             answer[index] = letter;
-            console.log(answer)
-          }
+            console.log(answer);
+            }
         });
 
         displayWord.textContent = answer.join(" ");
-      } else {
-        console.log("Wrong Select");
-      }
+
+        if (!answer.includes("_")) {
+            questionDisplay.textContent = "You win!";
+
+            keys.forEach(btn => {
+            btn.disabled = true;
+            });
+        }
+        displayWord.textContent = answer.join(" ");
+    } else {
+            console.log("Wrong Select");
+            wrongAttempts++;
+            lives--;
+
+        if (wrongAttempts === 2) {
+            hintDisplay.textContent = wordsArr[cpuChoice].hint;
+        }
+
+        if (lives === 0) {
+            questionDisplay.textContent = "You lose";
+            displayWord.textContent = letters.join(" ");
+
+            keys.forEach(btn => {
+            btn.disabled = true;
+            });
+        }
+        }
+
 
       button.disabled = true;
     });
   });
+
 
 
 console.log(wordx)
