@@ -28,7 +28,7 @@ const alphabetLetter = [
 
 //A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z
 
-/*const wordsArr = [
+const wordsArr = [
     {
         word: "ITALY",
         question: "Which country lifted the trophy in Germany 2006?",
@@ -172,9 +172,10 @@ const alphabetLetter = [
 console.log(wordsArr [0].word)
 console.log(wordsArr [0].question) 
 console.log(wordsArr [0].hint)
-*/
 
-const wordArr = [
+
+
+/*const wordArr = [
     "ITALY",
 
     "CANNAVARO",
@@ -217,7 +218,7 @@ const wordArr = [
 
 
 ]
-
+/*
 const questionsArr = [
 
     //ITALY
@@ -385,7 +386,7 @@ const hintArr = [
 
 
 ]
-
+/*
 
 /*
 
@@ -413,7 +414,7 @@ const hintArr = [
 
 */
 
-const hintH2 = document.querySelector("#h2")
+const questionDisplay = document.querySelector("#question")
 const displayWord = document.querySelector("#displayWord");
 const keys = document.querySelectorAll("#keyboard")
 
@@ -422,14 +423,14 @@ let cpuChoice = Math.floor(Math.random() * 20)
 
 let word = wordArr[cpuChoice]
 
-let letters = word.split("")
+let letters = word.split('')
 
-let question;
+//let question;
 
-let hint;
+//let hint;
 
 
-let answer = Array(wordArr.length).fill("_")
+let answer = Array(wordsArr.length).fill("_")
 console.log(answer)
 console.log(letters)
 
@@ -445,48 +446,48 @@ console.log(letters)
 /*-------------------------------- Functions --------------------------------*/
 
 function discerption(){
-if(word === "ITALY"){
-    question = "Which country lifted the trophy in Germany 2006?"
-} else if(word === "CANNAVARO"){
-    question = "Who was the captain of Italy in 2006?"
-} else if(word === "ZIDANE"){
-    question = "Which French player was sent off in the final?"
-} else if(word === "MATERAZZI"){
-    question = "Who scored in the final and was headbutted by Zidane?"
-} else if(word === "BERLIN"){
-    question = "In which city was the 2006 World Cup final played?"
-} else if(word === "LUCA TONI"){
-    question = "Who was Italy's powerful No. 9 in 2006?"
-} else if(word === "LIPPI"){
-    question = "Hint: Italy's World Cup-winning coach"
-} else if(word === "BUFFON"){
-    question = "Who was Italy's goalkeeper in the final?"
-} else if(word === "PIRLO"){
-    question = "Who assisted Italy's goal in the final with a corner kick?"
-} else if(word === "GROSSO"){
-    question = "Who scored the winning penalty for Italy?"
-} else if(word === "FRANCE"){
-    question = "Which team lost the final to Italy?"
-} else if(word === "KLOSE"){
-    question = "Which German striker was top scorer in 2006?"
-} else if(word === "GERMANY"){
-    question = "Which country hosted the tournament?"
-} else if(word === "PENALTY"){
-    question = "How was the 2006 World Cup final decided?"
-} else if(word === "TURIN"){
-    question = "In which Italian city is Juventus based?"
-} else if(word === "EXTRA TIME"){
-    question = "In which period of the match did the headbutt happen?"
-} else if(word === "BACKHEEL"){
-    question = "What technique did Zidane use to assist Henry vs Brazil?"
-} else if(word === "PODOLSKI"){
-    question = "Who was named the Best Young Player of 2006?"
-} else if(word === "RIGORE"){
-    question = "What do Italians call a penalty kick?"
-} else if(word === "AZZURRI"){
-    question = "What is Italy's football team nickname?"
+if(word === wordsArr [0].word){
+    question = wordsArr [0].question
+} else if(word === wordsArr [1].word){
+    question = wordsArr [1].question
+} else if(word === word [2].word){
+    question = wordsArr [2].question
+} else if(word === wordsArr[3].word){
+    question = wordsArr [3].question
+} else if(word === wordsArr[4].word){
+    question = wordsArr [4].question
+} else if(word === wordsArr[5].word){
+    question = wordsArr[5].question
+} else if(word === wordsArr [6].word){
+    question = wordsArr [6].question
+} else if(word === wordsArr [7].word){
+    question = wordsArr [7].question
+} else if(word === wordsArr [8].word){
+    question = wordsArr [8].question
+} else if(word === wordsArr [9].word){
+    question = wordsArr [9].question
+} else if(word === wordsArr [10].word){
+    question = wordsArr [10].question
+} else if(word === wordsArr [11].word){
+    question = wordsArr [11].question
+} else if(word === wordsArr [12].word){
+    question = wordsArr [12].question
+} else if(word === wordsArr [13].word){
+    question = wordsArr [13].question
+} else if(word === wordsArr [14].word){
+    question = wordsArr [14].question
+} else if(word === wordsArr [15].word){
+    question = wordsArr [15].question
+} else if(word === wordsArr [16].word){
+    question = wordsArr [16].question
+} else if(word === wordsArr [17].word){
+    question = wordsArr [17].question
+} else if(word === wordsArr [18].word){
+    question = wordsArr [18].question
+} else if(word === wordsArr [19].word){
+    question = wordsArr [19].question
 }
-hintH2.textContent = question
+questionDisplay.textContent = question
 }
 
 function checkAnswer() {
