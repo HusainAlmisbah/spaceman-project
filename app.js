@@ -392,15 +392,15 @@ const hintArr = [
 /*
 
 //ITALY	The team that won the 2006 World Cup.	Which country lifted the trophy in Germany 2006?
-//CANNAVARO	Italy’s captain and Ballon d’Or winner.	Who was the captain of Italy in 2006?
-//ZIDANE	France’s legend who headbutted Materazzi.	Which French player was sent off in the final?
+//CANNAVARO	Italy's captain and Ballon d'Or winner.	Who was the captain of Italy in 2006?
+//ZIDANE	France's legend who headbutted Materazzi.	Which French player was sent off in the final?
 //MATERAZZI	The Italian defender involved in the final incident.	Who scored in the final and was headbutted by Zidane?
 //BERLIN	City where the final match took place.	In which city was the 2006 World Cup final played?
-//LUCA TONI	Italy’s main striker during the tournament.	Who was Italy’s powerful No. 9 in 2006?
-//LIPPI	Italy’s World Cup–winning coach.	Who coached Italy to victory in 2006?
-//BUFFON	Italy’s legendary goalkeeper.	Who was Italy’s goalkeeper in the final?
-//PIRLO	Italy’s playmaker and set-piece specialist.	Who assisted Italy’s goal in the final with a corner kick?
-//GROSSO	Scored Italy’s final penalty in the shootout.	Who scored the winning penalty for Italy?
+//LUCA TONI	Italy's main striker during the tournament.	Who was Italy's powerful No. 9 in 2006?
+//LIPPI	Italy's World Cup–winning coach.	Who coached Italy to victory in 2006?
+//BUFFON	Italy's legendary goalkeeper.	Who was Italy's goalkeeper in the final?
+//PIRLO	Italy's playmaker and set-piece specialist.	Who assisted Italy's goal in the final with a corner kick?
+//GROSSO	Scored Italy's final penalty in the shootout.	Who scored the winning penalty for Italy?
 //FRANCE	Finished runner-up in the tournament.	Which team lost the final to Italy?
 //KLOSE	Won the Golden Boot with 5 goals.	Which German striker was top scorer in 2006?
 //GERMANY	The host nation of the 2006 World Cup.	Which country hosted the tournament?
@@ -410,14 +410,17 @@ const hintArr = [
 //BACKHEEL	The famous assist by Zidane vs Brazil.	What technique did Zidane use to assist Henry vs Brazil?
 //PODOLSKI	Won Best Young Player award.	Who was named the Best Young Player of 2006?
 //RIGORE	Italian word meaning penalty.	What do Italians call a penalty kick?
-//AZZURRI	Nickname for the Italian national team.	What is Italy’s football team nickname?
+//AZZURRI	Nickname for the Italian national team.	What is Italy's football team nickname?
 
 
 */
 
 const questionDisplay = document.querySelector("#question")
 const displayWord = document.querySelector("#displayWord");
-const keys = document.querySelectorAll("#keyboard")
+const keys = document.querySelectorAll(".button-letter")
+const hintDisplay = document.querySelector("#hint");   
+const nextButton = document.querySelector("#next");
+
 
 /*-------------------------------- Variables --------------------------------*/
 let cpuChoice = Math.floor(Math.random() * 20)
@@ -431,9 +434,12 @@ let question;
 //let hint;
 
 
-let answer = Array(wordsArr.length).fill("_")
+
+let answer = Array(wordx.length).fill("_")
 console.log(answer)
 console.log(letters)
+
+
 
 
 /*------------------------ Cached Element References ------------------------*/
@@ -441,10 +447,13 @@ console.log(letters)
 
 
 /*----------------------------- Event Listeners -----------------------------*/
+nextButton.addEventListener("click", setNewWord);
 
 
 
 /*-------------------------------- Functions --------------------------------*/
+
+console.log(wordx)
 
 function discerption(){
 if(wordx === wordsArr [0].word){
@@ -488,20 +497,61 @@ if(wordx === wordsArr [0].word){
 } else if(wordx === wordsArr [19].word){
     question = wordsArr [19].question
 }
+console.log(question)
 questionDisplay.textContent = question
 }
 
-function checkAnswer() {
+
+function setNewWord() {
+
+  cpuChoice = Math.floor(Math.random() * 20); 
+
+  wordx = wordsArr[cpuChoice].word;
+  letters = wordx.split('');
+  answer = Array(wordx.length).fill("_");
+
+  discerption();
+
+  hintDisplay.textContent = "";
+
+  displayWord.textContent = answer.join(" ");
+
   keys.forEach(button => {
+    button.disabled = false;
+  });
+
+  console.log("New word: ", wordx);
+}
+
+
+
+function checkAnswer() {
+ 
+}
+
+
+
+
+function drawUnderscores(){
+
+}
+console.log('answer: ',answer)
+displayWord.textContent = answer.join(" ");
+
+
+console.log(keys)
+ keys.forEach(button => {
     button.addEventListener("click", () => {
       const letter = button.textContent;
-
+        console.log(letters)
+        console.log(letter)
       if (letters.includes(letter)) {
         console.log("Correct Select");
 
         letters.forEach((ltr, index) => {
           if (ltr === letter) {
             answer[index] = letter;
+            console.log(answer)
           }
         });
 
@@ -513,13 +563,6 @@ function checkAnswer() {
       button.disabled = true;
     });
   });
-}
-
-
-displayWord.textContent = answer.join(" ");
-
-
-
 
 
 console.log(wordx)
